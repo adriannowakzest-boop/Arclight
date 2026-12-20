@@ -40,6 +40,7 @@
     "CraftWorldMixin",
     "EntityTypeMixin",
     "JavaPluginLoaderMixin",
+    "SpigotTimingsMixin",
     "JavaPluginMixin",
     "LibraryLoaderMixin",
     "MaterialMixin",
