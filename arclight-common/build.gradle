@@ -103,6 +103,7 @@ dependencies {
         exclude group: 'org.joml'
         exclude group: 'it.unimi.dsi'
         exclude group: 'net.md-5'
+        exclude group: 'org.ow2.asm'
     }
 
     testImplementation "junit:junit:4.13.2"
