@@ -36,7 +36,7 @@ public abstract class AbstractSkeletonMixin extends PathfinderMobMixin implement
         this.arclight$shouldBurnInDay = shouldBurnInDay;
     }
 
-    @Redirect(method = "aiStep", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Mob;isSunBurnTick()Z"))
+    @Redirect(method = "aiStep", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/monster/AbstractSkeleton;isSunBurnTick()Z"))
     private boolean arclight$respectShouldBurnInDay(Mob mob) {
         return this.arclight$shouldBurnInDay && ((io.izzel.arclight.common.mixin.core.world.entity.MobMixin) (Object) mob).arclight$invokeIsSunBurnTick();
     }
