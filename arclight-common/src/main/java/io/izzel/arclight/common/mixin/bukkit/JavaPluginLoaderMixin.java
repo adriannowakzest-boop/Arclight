@@ -17,7 +17,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.*;
 import org.bukkit.plugin.java.JavaPluginLoader;
-import org.spigotmc.CustomTimingsHandler;
 import org.jetbrains.annotations.NotNull;
 import org.objectweb.asm.ClassVisitor;
 import org.objectweb.asm.ClassWriter;
@@ -45,9 +44,6 @@ import java.util.logging.Level;
 
 @Mixin(value = JavaPluginLoader.class, remap = false)
 public abstract class JavaPluginLoaderMixin implements JavaPluginLoaderBridge {
-
-    @Unique
-    public static final CustomTimingsHandler pluginParentTimer = new CustomTimingsHandler("** Plugins");
 
     // @formatter:off
     @Shadow @Final Server server;
