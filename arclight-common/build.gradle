@@ -88,9 +88,13 @@ dependencies {
     // Bundle Paper API for plugin-side binary linkage. Paper server implementation
     // patches are still a separate compatibility milestone.
     embed("io.papermc.paper:paper-api:$paperApiVersion") {
-        // Forge loads Maven Resolver as named modules. Keep its SPI classes out
-        // of the automatic Arclight module to avoid a JPMS split-package error.
-        exclude group: 'org.apache.maven.resolver', module: 'maven-resolver-spi'
+        // Forge loads Maven Resolver and its support libraries as named modules.
+        // Keep those classes out of the automatic Arclight module to avoid JPMS
+        // split packages. The installer already provides these libraries.
+        exclude group: 'org.apache.maven'
+        exclude group: 'org.apache.maven.resolver'
+        exclude group: 'org.codehaus.plexus'
+        exclude group: 'org.eclipse.sisu'
     }
 
     testImplementation "junit:junit:4.13.2"
