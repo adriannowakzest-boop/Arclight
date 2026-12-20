@@ -2,7 +2,6 @@ package io.izzel.arclight.common.mixin.core.world.entity.monster;
 
 import io.izzel.arclight.common.bridge.core.entity.EntityBridge;
 import io.izzel.arclight.common.bridge.core.entity.PaperSunBurningEntityBridge;
-import net.minecraft.world.entity.Mob;
 import io.izzel.arclight.common.mixin.core.world.entity.PathfinderMobMixin;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
@@ -37,8 +36,8 @@ public abstract class AbstractSkeletonMixin extends PathfinderMobMixin implement
     }
 
     @Redirect(method = "aiStep", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/monster/AbstractSkeleton;isSunBurnTick()Z"))
-    private boolean arclight$respectShouldBurnInDay(Mob mob) {
-        return this.arclight$shouldBurnInDay && ((io.izzel.arclight.common.mixin.core.world.entity.MobMixin) (Object) mob).arclight$invokeIsSunBurnTick();
+    private boolean arclight$respectShouldBurnInDay(AbstractSkeleton skeleton) {
+        return this.arclight$shouldBurnInDay && ((io.izzel.arclight.common.mixin.core.world.entity.MobMixin) (Object) skeleton).arclight$invokeIsSunBurnTick();
     }
 
     @Inject(method = "performRangedAttack", cancellable = true, locals = LocalCapture.CAPTURE_FAILHARD,
