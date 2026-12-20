@@ -95,6 +95,7 @@ dependencies {
         exclude group: 'org.apache.maven.resolver'
         exclude group: 'org.codehaus.plexus'
         exclude group: 'org.eclipse.sisu'
+        exclude group: 'org.slf4j'
     }
 
     testImplementation "junit:junit:4.13.2"
