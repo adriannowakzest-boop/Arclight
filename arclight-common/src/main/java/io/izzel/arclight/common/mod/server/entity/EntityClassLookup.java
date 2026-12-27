@@ -203,7 +203,13 @@ public class EntityClassLookup {
             org.bukkit.entity.Steerable.class,
             org.bukkit.entity.Enemy.class,
             org.bukkit.entity.ComplexLivingEntity.class,
-            org.bukkit.entity.Vehicle.class
+            org.bukkit.entity.Vehicle.class,
+            // Paper capability interfaces are implemented by existing CraftEntity wrappers.
+            io.papermc.paper.entity.Bucketable.class,
+            com.destroystokyo.paper.entity.RangedEntity.class,
+            io.papermc.paper.entity.Shearable.class,
+            io.papermc.paper.entity.SchoolableFish.class,
+            io.papermc.paper.entity.CollarColorable.class
         );
         boolean error = false;
         for (Class<?> entityClass : allEntityClasses) {
