@@ -49,6 +49,7 @@
     "RecipeIteratorMixin",
     "Registry_SimpleRegistryMixin",
     "SimplePluginManagerAccessor",
+    "SimplePluginManagerMixin",
     "StandardMessengerMixin",
     "WatchdogThreadMixin"
   ]
