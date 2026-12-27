@@ -15,7 +15,8 @@ public abstract class SpigotTimingsMixin {
         method = "<clinit>",
         at = @At(
             value = "NEW",
-            target = "(Ljava/lang/String;Lorg/spigotmc/CustomTimingsHandler;)Lorg/spigotmc/CustomTimingsHandler;"
+            target = "Lorg/spigotmc/CustomTimingsHandler;",
+            ordinal = 20
         )
     )
     private static CustomTimingsHandler arclight$parentedTimer(String name, CustomTimingsHandler parent) {
