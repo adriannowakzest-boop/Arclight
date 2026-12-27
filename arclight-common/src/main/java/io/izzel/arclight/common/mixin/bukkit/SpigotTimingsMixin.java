@@ -14,6 +14,17 @@ public abstract class SpigotTimingsMixin {
     @Redirect(
         method = "<clinit>",
         at = @At(
+            value = "NEW",
+            target = "Lorg/spigotmc/CustomTimingsHandler;<init>(Ljava/lang/String;Lorg/spigotmc/CustomTimingsHandler;)V"
+        )
+    )
+    private static CustomTimingsHandler arclight$parentedTimer(String name, CustomTimingsHandler parent) {
+        return new CustomTimingsHandler(name);
+    }
+
+    @Redirect(
+        method = "<clinit>",
+        at = @At(
             value = "FIELD",
             target = "Lorg/bukkit/plugin/java/JavaPluginLoader;pluginParentTimer:Lorg/spigotmc/CustomTimingsHandler;",
             opcode = Opcodes.GETSTATIC
