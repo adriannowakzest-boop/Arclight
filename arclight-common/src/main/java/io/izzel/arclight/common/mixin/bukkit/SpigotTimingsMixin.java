@@ -24,6 +24,18 @@ public abstract class SpigotTimingsMixin {
     }
 
     @Redirect(
+        method = {"getPluginTaskTimings", "getEntityTimings", "getTileEntityTimings"},
+        at = @At(
+            value = "NEW",
+            target = "Lorg/spigotmc/CustomTimingsHandler;",
+            ordinal = 0
+        )
+    )
+    private static CustomTimingsHandler arclight$parentedRuntimeTimer(String name, CustomTimingsHandler parent) {
+        return new CustomTimingsHandler(name);
+    }
+
+    @Redirect(
         method = "<clinit>",
         at = @At(
             value = "FIELD",
