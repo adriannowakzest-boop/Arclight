@@ -31,9 +31,10 @@ public class EnumDefinalizer implements Implementer {
     public boolean processClass(ClassNode node, ILaunchPluginService.ITransformerLoader transformerLoader) {
         if (ENUM.contains(node.name)) {
             var find = false;
+            String valuesDescriptor = "[L" + node.name + ";";
             for (FieldNode field : node.fields) {
                 if (Modifier.isStatic(field.access) && Modifier.isFinal(field.access)
-                    && field.name.equals("ENUM$VALUES")) {
+                    && field.desc.equals(valuesDescriptor)) {
                     field.access &= ~Opcodes.ACC_FINAL;
                     ArclightImplementer.LOGGER.debug("Definalize enum class {} values field {}", node.name, field.name);
                     if (find) {
@@ -44,7 +45,8 @@ public class EnumDefinalizer implements Implementer {
                 }
             }
             if (!find) {
-                throw new IllegalStateException("No static final field found for " + node.name);
+                throw new IllegalStateException("No static final enum values field found for " + node.name
+                    + " with descriptor " + valuesDescriptor);
             }
             return true;
         }
